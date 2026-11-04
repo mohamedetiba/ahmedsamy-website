@@ -73,6 +73,8 @@ export async function getData() {
           data[k] = merged;
         } else data[k] = v;
       });
+      // فيديو من غير صورة في Sanity ياخد الصورة المحلية لو موجودة لنفس الرابط
+      data.cases = (data.cases || []).map((c) => c.thumbnail ? c : { ...c, thumbnail: fb.cases.find((f) => f.videoUrl === c.videoUrl)?.thumbnail || null });
       data.source = 'sanity';
     } catch (e) {
       console.warn('[sanity] fetch failed, using fallback content:', e.message);

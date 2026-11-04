@@ -5,12 +5,12 @@ const { cases = [], heading = true } = Astro.props;
 {cases.length > 0 && (
   <div class="cases">
     {cases.map((c, i) => {
-      const thumb = img(c.thumbnail, 640);
+      const thumb = img(c.thumbnail, 720);
       return (
         <a class="case" href={c.videoUrl} target="_blank" rel="noopener" data-reveal={i % 4} aria-label={`شاهدي فيديو: ${c.title} على فيسبوك`}>
           <span class:list={['case-media', { 'has-thumb': thumb }]}>
-            {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span class="case-blob" aria-hidden="true"></span>}
-            <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            {thumb ? <img src={thumb} alt={c.title} loading="lazy" width="1080" height="1350" /> : <span class="case-blob" aria-hidden="true"></span>}
+            {!thumb && <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>}
             <span class="case-src" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>ريل</span>
           </span>
           <span class="case-body">
