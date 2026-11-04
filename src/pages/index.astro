@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
 import Edge from '../components/Edge.astro';
+import CaseGallery from '../components/CaseGallery.astro';
 import { getData, img } from '../lib/data.mjs';
 
-const { settings, home, services, clinics, faqs, stories, packages, posts } = await getData();
+const { settings, home, services, clinics, faqs, stories, packages, posts, cases } = await getData();
 const featured = services.find((s) => s.featured) || services[0];
 const rest = services.filter((s) => s !== featured);
 const faqLd = {
@@ -120,6 +121,16 @@ const clinicsLabel = clinics.length === 1 ? 'عيادة واحدة' : clinics.le
         </article>
       ))}
     </div>
+  </section>}
+
+  {cases.length > 0 &&
+  <section id="cases" aria-labelledby="cs-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>من غرفة العمليات</span>
+      <h2 id="cs-h">حالات حقيقية بالفيديو</h2>
+      <p class="lede">فيديوهات قصيرة من حالات العيادة. دوسي على أي فيديو وشوفيه كامل على صفحتنا على فيسبوك.</p>
+    </div>
+    <CaseGallery cases={cases} />
   </section>}
 
   <Edge d="M0 70 C 300 0 1140 0 1440 70 Z" fill="#efe3f7" />

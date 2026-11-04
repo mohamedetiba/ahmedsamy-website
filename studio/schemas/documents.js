@@ -105,6 +105,21 @@ export const story = defineType({
   preview: { select: { title: 'title', subtitle: 'type' } },
 });
 
+export const caseVideo = defineType({
+  name: 'caseVideo', title: 'فيديو حالة / عملية', type: 'document',
+  fields: [
+    defineField({ name: 'title', title: 'العنوان', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'operation', title: 'نوع العملية', type: 'string', description: 'مثال: منظار رحمي' }),
+    defineField({ name: 'summary', title: 'وصف قصير', type: 'text', rows: 3, description: 'جملتين بالكتير من الكابشن، من غير أرقام أو عناوين.' }),
+    defineField({ name: 'videoUrl', title: 'رابط الفيديو على فيسبوك', type: 'url', validation: (r) => r.required() }),
+    defineField({ name: 'thumbnail', title: 'صورة غلاف (اختياري)', type: 'image', options: { hotspot: true }, description: 'لقطة من الفيديو. من غيرها بيظهر كارت ملون.' }),
+    defineField({ name: 'service', title: 'الخدمة المرتبطة', type: 'reference', to: [{ type: 'service' }], description: 'الفيديو هيظهر كمان في صفحة الخدمة دي.' }),
+    order,
+  ],
+  orderings: [{ title: 'الترتيب', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
+  preview: { select: { title: 'title', subtitle: 'operation', media: 'thumbnail' } },
+});
+
 export const pkg = defineType({
   name: 'package', title: 'باكدج', type: 'document',
   fields: [

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Book from '../../components/Book.astro';
+import CaseGallery from '../../components/CaseGallery.astro';
 import { getData, img, richText } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
@@ -8,7 +9,8 @@ export async function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { slug: s.slug } }));
 }
 const { slug } = Astro.props;
-const { settings, services, clinics, posts } = await getData();
+const { settings, services, clinics, posts, cases } = await getData();
+const svcCases = (cases || []).filter((c) => c.service === slug);
 const s = services.find((x) => x.slug === slug);
 const others = services.filter((x) => x.slug !== slug);
 const related = posts.filter((p) => p.service === slug).slice(0, 3);
@@ -46,6 +48,11 @@ const html = richText(s.body);
       {related.length > 0 && <div class="side-card"><h2>مقالات عن الموضوع</h2>{related.map((p) => <a class="side-link" href={`/blog/${p.slug}/`}>{p.title}</a>)}</div>}
     </aside>
   </div>
+
+  {svcCases.length > 0 && <section class="svc-cases" aria-labelledby="sc-h">
+    <h2 id="sc-h" data-reveal>حالات من العيادة بالفيديو</h2>
+    <CaseGallery cases={svcCases} />
+  </section>}
 
   <section class="more-services" aria-labelledby="ms-h">
     <h2 id="ms-h" data-reveal>خدمات تانية</h2>

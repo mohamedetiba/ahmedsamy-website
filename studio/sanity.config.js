@@ -25,6 +25,7 @@ export default defineConfig({
         S.documentTypeListItem('clinic').title('العيادات'),
         S.documentTypeListItem('faq').title('الأسئلة الشائعة'),
         S.documentTypeListItem('story').title('حالات النجاح'),
+        S.documentTypeListItem('caseVideo').title('فيديوهات العمليات'),
         S.documentTypeListItem('package').title('الباكدجات'),
       ]),
     }),

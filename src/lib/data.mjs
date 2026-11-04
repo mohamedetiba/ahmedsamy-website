@@ -47,13 +47,14 @@ const Q = {
   faqs: `*[_type=="faq"]|order(order asc){order, q, a}`,
   stories: `*[_type=="story"]|order(order asc){order, badge, badgeUnit, type, title, text}`,
   packages: `*[_type=="package"]|order(order asc){order, title, forWho, items}`,
+  cases: `*[_type=="caseVideo" && defined(videoUrl)]|order(order asc){order, operation, title, summary, videoUrl, thumbnail, "service": service->slug.current}`,
   posts: `*[_type=="post" && defined(slug.current)]|order(publishedAt desc){"slug": slug.current, publishedAt, title, excerpt, cover, body, "service": service->slug.current, ${seoFields}}`,
 };
 
 let cache;
 export async function getData() {
   if (cache) return cache;
-  const data = { settings: fb.settings, home: fb.home, services: fb.services, clinics: fb.clinics, faqs: fb.faqs, stories: fb.stories, packages: fb.packages, posts: fb.posts, source: 'fallback' };
+  const data = { settings: fb.settings, home: fb.home, services: fb.services, clinics: fb.clinics, faqs: fb.faqs, stories: fb.stories, packages: fb.packages, cases: fb.cases, posts: fb.posts, source: 'fallback' };
   if (client) {
     try {
       const keys = Object.keys(Q);
