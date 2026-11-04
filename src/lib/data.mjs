@@ -41,11 +41,11 @@ export function richText(blocks) {
 const seoFields = `seo{metaTitle, metaDescription, focusKeyword, noIndex, ogImage}`;
 const Q = {
   settings: `*[_id=="siteSettings"][0]{doctorName, role, phones, whatsapp, social, siteUrl, ${seoFields}}`,
-  home: `*[_id=="homePage"][0]{kicker, titleLine, titleHighlight, lede, heroImage, aboutTitle, aboutText, aboutImage, values, onlineImage, ${seoFields}}`,
+  home: `*[_id=="homePage"][0]{kicker, titleLine, titleHighlight, lede, heroImage, aboutTitle, aboutText, aboutImage, values, onlineImage, joyPhotos[]{caption, image}, ${seoFields}}`,
   services: `*[_type=="service" && defined(slug.current)]|order(order asc){"slug": slug.current, order, featured, wide, title, tag, short, points, body, image, ${seoFields}}`,
   clinics: `*[_type=="clinic" && defined(slug.current)]|order(order asc){"slug": slug.current, order, city, name, address, region, locality, days, daysEn, hours, opens, closes, mapUrl}`,
   faqs: `*[_type=="faq"]|order(order asc){order, q, a}`,
-  stories: `*[_type=="story"]|order(order asc){order, badge, badgeUnit, type, title, text}`,
+  stories: `*[_type=="story"]|order(order asc){order, badge, badgeUnit, type, title, before, turn, after, text}`,
   packages: `*[_type=="package"]|order(order asc){order, title, forWho, items}`,
   cases: `*[_type=="caseVideo" && defined(videoUrl)]|order(order asc){order, operation, title, summary, videoUrl, thumbnail, "service": service->slug.current}`,
   posts: `*[_type=="post" && defined(slug.current)]|order(publishedAt desc){"slug": slug.current, publishedAt, title, excerpt, cover, body, "service": service->slug.current, ${seoFields}}`,

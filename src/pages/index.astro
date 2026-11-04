@@ -111,13 +111,33 @@ const clinicsLabel = clinics.length === 1 ? 'عيادة واحدة' : clinics.le
       <h2 id="joy-h">حكايات انتهت بفرحة</h2>
       <p class="lede">حالات حقيقية من العيادة، بنشاركها علشان كل واحدة لسه مستنية تعرف إن في أمل.</p>
     </div>
+    {home.joyPhotos?.length > 0 && (
+      <div class="joy-strip" aria-label="صور حقيقية من العيادة">
+        <div class="joy-track">
+          {[...home.joyPhotos, ...home.joyPhotos].map((p, i) => (
+            <figure class="joy-pic" aria-hidden={i >= home.joyPhotos.length ? 'true' : undefined}>
+              <img src={img(p.image, 520)} alt={i < home.joyPhotos.length ? (p.caption || 'من فرحة العيادة') : ''} loading="lazy" width="400" height="500" />
+              {p.caption && <figcaption>{p.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
     <div class="album">
       {stories.map((s, i) => (
         <article class="story" data-reveal={i}>
-          <span class="badge"><span>{s.badge}{s.badgeUnit && <small>{s.badgeUnit}</small>}</span></span>
-          <span class="type"><i class="dot"></i>{s.type}</span>
+          <header class="story-top">
+            <span class="badge"><span>{s.badge}{s.badgeUnit && <small>{s.badgeUnit}</small>}</span></span>
+            <span class="type"><i class="dot"></i>{s.type}</span>
+          </header>
           <h3>{s.title}</h3>
-          <p>{s.text}</p>
+          {(s.before || s.turn || s.after) ? (
+            <ol class="arc">
+              {s.before && <li><b>البداية</b><span>{s.before}</span></li>}
+              {s.turn && <li><b>اللي عملناه</b><span>{s.turn}</span></li>}
+              {s.after && <li class="joy"><b>الفرحة</b><span>{s.after}</span></li>}
+            </ol>
+          ) : <p>{s.text}</p>}
         </article>
       ))}
     </div>
