@@ -4,7 +4,10 @@ const s = settings.social || {};
 const year = new Date().getFullYear();
 ---
 <footer class="wrap site-foot">
-  <div>© {year} عيادة {settings.doctorName}</div>
+  <div>
+    <div>© {year} عيادة {settings.doctorName}</div>
+    <div class="legal-name">عيادة الدكتور أحمد سامي عبد الغني — برج مصر، شارع صلاح سالم، الدور الثاني علوي، طلخا، الدقهلية</div>
+  </div>
   <div class="social">
     {s.facebook && <a href={s.facebook} target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>}
     {s.instagram && <a href={s.instagram} target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>}
