@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getData, img, richText } from '../../lib/data.mjs';
+import { getData, img, richText, waBook } from '../../lib/data.mjs';
 export async function getStaticPaths() {
   const { posts } = await getData();
   return posts.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
@@ -31,7 +31,7 @@ const ld = [{
   <article class="prose narrow" data-reveal set:html={richText(p.body)} />
   <div class="post-cta" data-reveal>
     <div><b>عايزة تطمني على حالتك؟</b><span>احجزي كشف مع {settings.doctorName}{svc ? ` أو اقرئي عن ${svc.title}` : ''}.</span></div>
-    <div class="ctas"><a class="btn btn-main" href="/#book">احجزي موعدك</a>{svc && <a class="btn btn-soft" href={`/services/${svc.slug}/`}>{svc.title}</a>}</div>
+    <div class="ctas"><a class="btn btn-main" href={waBook(settings, svc?.title)} target="_blank" rel="noopener">احجزي موعدك</a>{svc && <a class="btn btn-soft" href={`/services/${svc.slug}/`}>{svc.title}</a>}</div>
   </div>
 </main>
 </Base>

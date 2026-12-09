@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
 import Edge from '../components/Edge.astro';
 import CaseGallery from '../components/CaseGallery.astro';
-import { getData, img } from '../lib/data.mjs';
+import { getData, img, waBook } from '../lib/data.mjs';
 
 const { settings, home, services, clinics, faqs, stories, packages, posts, cases } = await getData();
 const featured = services.find((s) => s.featured) || services[0];
@@ -25,7 +25,7 @@ const clinicsLabel = clinics.length === 1 ? 'عيادة واحدة' : clinics.le
       <p class="role rise" style="--d:180ms">{settings.role}</p>
       <p class="lede rise" style="--d:240ms">{home.lede}</p>
       <div class="ctas rise" style="--d:320ms">
-        <a class="btn btn-main" href="#book">احجزي موعدك الآن</a>
+        <a class="btn btn-main" href={waBook(settings)} target="_blank" rel="noopener">احجزي موعدك الآن</a>
         <a class="btn btn-soft" href="/services/online-consultation/">استشارة أونلاين</a>
       </div>
       <div class="phones rise" style="--d:380ms">للحجز والاستفسار: {settings.phones.map((p) => <b>{p}</b>)}</div>

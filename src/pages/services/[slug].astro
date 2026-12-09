@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Book from '../../components/Book.astro';
 import CaseGallery from '../../components/CaseGallery.astro';
-import { getData, img, richText } from '../../lib/data.mjs';
+import { getData, img, richText, waBook } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
   const { services } = await getData();
@@ -34,7 +34,7 @@ const html = richText(s.body);
     <h1 class="rise" style="--d:90ms">{s.title}</h1>
     <p class="lede rise" style="--d:180ms">{s.short}</p>
     {s.points?.length > 0 && <div class="chips rise" style="--d:260ms">{s.points.map((p) => <span><i class="dot"></i>{p}</span>)}</div>}
-    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href="#book">احجزي موعدك</a><a class="btn btn-soft" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('أهلاً، عندي استفسار عن ' + s.title)}`} target="_blank" rel="noopener">اسألي على واتساب</a></div>
+    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href={waBook(settings, s.title)} target="_blank" rel="noopener">احجزي موعدك على واتساب</a><a class="btn btn-soft" href="#book">اختاري العيادة والميعاد</a></div>
   </section>
 
   <div class="article-grid">
@@ -43,7 +43,7 @@ const html = richText(s.body);
       <div class="side-card">
         <h2>احجزي في أقرب عيادة</h2>
         {clinics.map((c) => <div class="mini-clinic"><b>{c.name}</b><span>{(c.days || []).join(' · ')} · {c.hours}</span></div>)}
-        <a class="btn btn-main" href="#book">احجزي موعدك</a>
+        <a class="btn btn-main" href={waBook(settings, s.title)} target="_blank" rel="noopener">احجزي موعدك</a>
       </div>
       {related.length > 0 && <div class="side-card"><h2>مقالات عن الموضوع</h2>{related.map((p) => <a class="side-link" href={`/blog/${p.slug}/`}>{p.title}</a>)}</div>}
     </aside>

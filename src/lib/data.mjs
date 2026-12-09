@@ -83,3 +83,7 @@ export async function getData() {
   cache = data;
   return data;
 }
+
+// رابط الحجز على واتساب برسالة جاهزة
+export const waBook = (settings, about) =>
+  `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(`أهلاً، حابة أحجز موعد كشف مع ${settings.doctorName}${about ? ` بخصوص ${about}` : ''}`)}`;

@@ -1,4 +1,5 @@
 ---
+import { waBook } from '../lib/data.mjs';
 const { settings, current = '' } = Astro.props;
 const links = [
   { href: '/#about', label: 'عن الدكتور', id: 'about' },
@@ -16,6 +17,6 @@ const links = [
     <ul>
       {links.map((l) => <li><a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
-    <a class="btn btn-main" href="/#book"><span class="dot pulse"></span><span class="txt">احجزي موعدك</span></a>
+    <a class="btn btn-main" href={waBook(settings)} target="_blank" rel="noopener"><span class="dot pulse"></span><span class="txt">احجزي موعدك</span></a>
   </nav>
 </header>
