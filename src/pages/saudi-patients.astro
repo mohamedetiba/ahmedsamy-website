@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import { getData } from '../lib/data.mjs';
+
+const { settings, clinics, posts } = await getData();
+const site = settings.siteUrl.replace(/\/$/, '');
+const url = `${site}/saudi-patients/`;
+const wa = (t) => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(t)}`;
+const waOnline = wa(`السلام عليكم، أنا من السعودية وحابة أحجز استشارة أونلاين مع ${settings.doctorName}`);
+const cairo = clinics.find((c) => /التجمع/.test(c.name)) || clinics[0];
+const relatedSlugs = ['ivf-cost-egypt-saudi', 'ivf-stay-days-egypt', 'best-ivf-doctor-cairo', 'online-consultation-before-travel'];
+const related = posts.filter((p) => relatedSlugs.includes(p.slug));
+
+const faqs = [
+  { q: 'هل أقدر أبدأ بالاستشارة وأنا في السعودية؟', a: 'نعم. الاستشارة الأونلاين متاحة بالفيديو، وتكلفتها 500 جنيه مصري فقط. يراجع فيها الدكتور تحاليلك وأشعتك ويحدد الخطة المبدئية والتحاليل المطلوبة قبل السفر.' },
+  { q: 'كم يوم أحتاج أجلس في مصر؟', a: 'في بعض الحالات يمكن أن تبدأ مرحلة التنشيط في بلدك تحت متابعة، ثم تكون الإقامة في القاهرة من حوالي 7 أيام لسحب البويضات والإرجاع. والمدة النهائية يحددها الدكتور بعد الاستشارة حسب البروتوكول المناسب لحالتك.' },
+  { q: 'كم تكلفة الحقن المجهري؟', a: 'التكلفة تختلف من حالة لأخرى حسب البروتوكول والأدوية والفحوصات المطلوبة، ولذلك تُحدَّد بعد الاستشارة ومراجعة الحالة.' },
+  { q: 'أين أتابع في القاهرة؟', a: `في ${cairo?.name || 'عيادة التجمع الخامس'}: خلف المستشفى الجوي، مبنى HCC، وهي قريبة من مطار القاهرة الدولي.` },
+  { q: 'هل يلزم حضور الزوج؟', a: 'يحتاج الزوج للحضور في يوم سحب البويضات لتقديم العينة، إلا إذا كانت هناك ترتيبات أخرى يتم الاتفاق عليها مع الدكتور.' },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'MedicalWebPage', url, name: `دكتور حقن مجهري في مصر لمرضى السعودية | ${settings.doctorName}`,
+    about: { '@type': 'MedicalProcedure', name: 'الحقن المجهري وعلاج تأخر الإنجاب' },
+    audience: { '@type': 'PeopleAudience', geographicArea: { '@type': 'Country', name: 'Saudi Arabia' } },
+    reviewedBy: { '@id': site + '/#physician' },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'MedicalClinic', name: `${settings.doctorName} — عيادة التجمع الخامس`, url,
+    medicalSpecialty: ['Gynecologic', 'Obstetric'], areaServed: [{ '@type': 'Country', name: 'Egypt' }, { '@type': 'Country', name: 'Saudi Arabia' }],
+    address: { '@type': 'PostalAddress', streetAddress: 'خلف المستشفى الجوي، مبنى HCC', addressLocality: 'التجمع الخامس، القاهرة الجديدة', addressCountry: 'EG' },
+    telephone: '+201557580611',
+    availableService: [
+      { '@type': 'MedicalProcedure', name: 'استشارة أونلاين بالفيديو', offers: { '@type': 'Offer', price: '500', priceCurrency: 'EGP' } },
+      { '@type': 'MedicalProcedure', name: 'الحقن المجهري' },
+      { '@type': 'MedicalProcedure', name: 'تجميد البويضات' },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site + '/' },
+    { '@type': 'ListItem', position: 2, name: 'لمرضى السعودية والخليج', item: url },
+  ] },
+];
+const seo = {
+  metaTitle: `دكتور حقن مجهري في مصر لمرضى السعودية | ${settings.doctorName}`,
+  metaDescription: 'تبحثين عن دكتور حقن مجهري وتأخر إنجاب في مصر وأنتِ في السعودية؟ ابدئي باستشارة أونلاين بـ500 جنيه، ثم رحلة علاج منظمة في القاهرة قريبًا من المطار.',
+};
+---
+<Base seo={seo} title={seo.metaTitle} description={seo.metaDescription} jsonLd={ld}>
+<main class="wrap inner">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span>/</span><span aria-current="page">لمرضى السعودية والخليج</span></nav>
+  <section class="page-hero">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span class="kicker rise"><span class="dot pulse"></span>لمرضى السعودية والخليج</span>
+    <h1 class="rise" style="--d:90ms">دكتور حقن مجهري وتأخر إنجاب في مصر.. وابدئي من السعودية</h1>
+    <p class="lede rise" style="--d:180ms">استشارة أونلاين بالفيديو بـ500 جنيه مصري فقط، يراجع فيها {settings.doctorName} حالتك ويحدد الخطة قبل السفر، ثم متابعة العلاج في عيادة التجمع الخامس بالقاهرة، قريبًا من المطار.</p>
+    <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>استشارة أونلاين 500 جنيه</span><span><i class="dot"></i>خطة واضحة قبل السفر</span><span><i class="dot"></i>عيادة قريبة من مطار القاهرة</span></div>
+    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href={waOnline} target="_blank" rel="noopener">احجزي استشارتك الأونلاين على واتساب</a><a class="btn btn-soft" href="#journey">كيف تتم الرحلة؟</a></div>
+  </section>
+
+  <div class="article-grid">
+    <article class="prose" data-reveal>
+      <h2 id="journey">كيف تتم رحلة العلاج من السعودية؟</h2>
+      <ol>
+        <li><strong>تواصلي معنا على واتساب:</strong> أرسلي اسمك وملخص الحالة، ونحدد لكِ موعد الاستشارة الأونلاين.</li>
+        <li><strong>الاستشارة الأونلاين بالفيديو (500 جنيه):</strong> يراجع الدكتور التحاليل والأشعة والمحاولات السابقة إن وجدت، ويحدد التحاليل الناقصة والخطة المبدئية.</li>
+        <li><strong>التحضير قبل السفر:</strong> تُجرين التحاليل المطلوبة في السعودية وترسلين النتائج، ويتم تحديد موعد بدء العلاج.</li>
+        <li><strong>السفر إلى القاهرة:</strong> في بعض الحالات يمكن أن تبدأ مرحلة التنشيط في بلدك تحت متابعة، ثم تكون الإقامة في القاهرة من حوالي 7 أيام لسحب البويضات والإرجاع. والمدة النهائية يحددها الدكتور حسب حالتك.</li>
+        <li><strong>المتابعة بعد العودة:</strong> تستمر المتابعة أونلاين بعد رجوعك حتى نتيجة الحمل.</li>
+      </ol>
+
+      <h2>لماذا يبحث كثير من المرضى في الخليج عن دكتور في مصر؟</h2>
+      <p>يختار كثير من المرضى في السعودية ودول الخليج العلاج في مصر لقرب المسافة وسهولة التواصل باللغة نفسها، إلى جانب وجود أطباء متخصصين في علاج تأخر الإنجاب والحقن المجهري بتكلفة مناسبة.</p>
+      <p>ويُعد {settings.doctorName} متخصصًا في أمراض النساء والتوليد وعلاج تأخر الإنجاب والحقن المجهري والمناظير النسائية، ويحرص على أن تبدأ كل رحلة علاج بتقييم واضح للحالة قبل أي قرار.</p>
+
+      <h2>ما الذي يقدمه الدكتور للمرضى من السعودية؟</h2>
+      <ul>
+        <li>تقييم حالات تأخر الإنجاب ومراجعة أسباب فشل المحاولات السابقة.</li>
+        <li>الحقن المجهري وتحديد البروتوكول المناسب لكل حالة.</li>
+        <li>تجميد البويضات للحفاظ على الخصوبة.</li>
+        <li>مناظير الرحم والبطن عند الحاجة.</li>
+      </ul>
+
+      <h2>كم تكلفة العلاج؟</h2>
+      <p>الاستشارة الأونلاين تكلفتها 500 جنيه مصري فقط. أما تكلفة الحقن المجهري فتختلف حسب الحالة والبروتوكول والأدوية والفحوصات المطلوبة، ولذلك تُحدَّد بعد الاستشارة ومراجعة الحالة، دون الاعتماد على أرقام عامة قد لا تناسب حالتك.</p>
+
+      <h2>أسئلة شائعة</h2>
+      <div class="faq">
+        {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </article>
+
+    <aside class="side" data-reveal="1">
+      <div class="side-card">
+        <h2>ابدئي من مكانك</h2>
+        <div class="mini-clinic"><b>استشارة أونلاين بالفيديو</b><span>500 جنيه مصري فقط</span></div>
+        {cairo && <div class="mini-clinic"><b>{cairo.name}</b><span>خلف المستشفى الجوي، مبنى HCC · {(cairo.days || []).join(' · ')} · {cairo.hours}</span></div>}
+        <a class="btn btn-main" href={waOnline} target="_blank" rel="noopener">احجزي على واتساب</a>
+      </div>
+      {related.length > 0 && <div class="side-card"><h2>اقرئي أيضًا</h2>{related.map((p) => <a class="side-link" href={`/blog/${p.slug}/`}>{p.title}</a>)}</div>}
+    </aside>
+  </div>
+</main>
+</Base>
