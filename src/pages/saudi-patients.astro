@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getData } from '../lib/data.mjs';
+import { getData, img } from '../lib/data.mjs';
 
-const { settings, clinics, posts } = await getData();
+const { settings, clinics, posts, home } = await getData();
 const site = settings.siteUrl.replace(/\/$/, '');
 const url = `${site}/saudi-patients/`;
 const wa = (t) => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(t)}`;
@@ -51,17 +51,32 @@ const seo = {
 <Base seo={seo} title={seo.metaTitle} description={seo.metaDescription} jsonLd={ld}>
 <main class="wrap inner">
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span>/</span><span aria-current="page">لمرضى السعودية والخليج</span></nav>
-  <section class="page-hero">
+  <section class="hero" aria-labelledby="h1">
     <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-    <span class="kicker rise"><span class="dot pulse"></span>لمرضى السعودية والخليج</span>
-    <h1 class="rise" style="--d:90ms">دكتور حقن مجهري وتأخر إنجاب في مصر.. وابدئي من السعودية</h1>
-    <p class="lede rise" style="--d:180ms">استشارة أونلاين بالفيديو بـ500 جنيه مصري فقط، يراجع فيها {settings.doctorName} حالتك ويحدد الخطة قبل السفر، ثم متابعة العلاج في عيادة التجمع الخامس بالقاهرة، قريبًا من المطار.</p>
-    <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>استشارة أونلاين 500 جنيه</span><span><i class="dot"></i>خطة واضحة قبل السفر</span><span><i class="dot"></i>عيادة قريبة من مطار القاهرة</span></div>
-    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href={waOnline} target="_blank" rel="noopener">احجزي استشارتك الأونلاين على واتساب</a><a class="btn btn-soft" href="#journey">كيف تتم الرحلة؟</a></div>
+    <div class="hero-copy">
+      <span class="kicker rise" style="--d:0ms"><span class="dot pulse"></span>{settings.doctorName} · لمرضى السعودية والخليج</span>
+      <h1 id="h1" class="rise" style="--d:90ms">ابدئي رحلة علاجك مع<br><span class="hl">{settings.doctorName}</span><br>وأنتِ في السعودية</h1>
+      <p class="role rise" style="--d:180ms">{settings.role}</p>
+      <p class="lede rise" style="--d:240ms">استشارة أونلاين بالفيديو مع الدكتور نفسه بـ500 جنيه مصري فقط، يراجع فيها حالتك ويحدد الخطة قبل السفر، ثم المتابعة معه في عيادته بالتجمع الخامس في القاهرة، قريبًا من المطار.</p>
+      <div class="chips rise" style="--d:300ms"><span><i class="dot"></i>استشارة مع الدكتور مباشرة</span><span><i class="dot"></i>خطة واضحة قبل السفر</span><span><i class="dot"></i>عيادة قريبة من مطار القاهرة</span></div>
+      <div class="ctas rise" style="--d:340ms"><a class="btn btn-main" href={waOnline} target="_blank" rel="noopener">احجزي استشارتك الأونلاين على واتساب</a><a class="btn btn-soft" href="#journey">كيف تتم الرحلة؟</a></div>
+      <div class="phones rise" style="--d:400ms">للحجز والاستفسار: {settings.phones.map((p) => <b>{p}</b>)}</div>
+    </div>
+    <div class="stage rise" style="--d:120ms">
+      <div class="blobring"></div>
+      <div class="blobframe"><img src={img(home.heroImage, 900)} alt={`${settings.doctorName} في عيادته`} width="760" height="848" fetchpriority="high"></div>
+      <span class="float f-circle" data-depth="18"></span>
+      <span class="float f-dot" data-depth="30"></span>
+      <div class="chip"><span class="dot pulse"></span><div><b>{settings.doctorName}</b>نسا وتوليد · حقن مجهري · مناظير</div></div>
+    </div>
   </section>
 
   <div class="article-grid">
     <article class="prose" data-reveal>
+      <h2>مين {settings.doctorName}؟</h2>
+      <figure style="margin:0 0 18px"><img src={img(home.aboutImage, 900)} alt={`${settings.doctorName} مع مريضة في العيادة`} width="800" height="532" loading="lazy" style="border-radius:24px;width:100%;height:auto"></figure>
+      <p>{home.aboutText}</p>
+      <p>ويتابع الدكتور حالات المرضى القادمين من السعودية ودول الخليج بنفسه، من أول استشارة أونلاين وحتى المتابعة بعد العودة.</p>
       <h2 id="journey">كيف تتم رحلة العلاج من السعودية؟</h2>
       <ol>
         <li><strong>تواصلي معنا على واتساب:</strong> أرسلي اسمك وملخص الحالة، ونحدد لكِ موعد الاستشارة الأونلاين.</li>
