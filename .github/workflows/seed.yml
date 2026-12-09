@@ -7,6 +7,10 @@ on:
         description: 'استبدل المحتوى الموجود في Sanity بالمحتوى الأساسي؟ (خلي بالك، هيمسح تعديلاتك)'
         type: boolean
         default: false
+      only:
+        description: 'IDs مفصولة بفاصلة لرفع عناصر معينة بس (مثلاً post-slug)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -23,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Upload content to Sanity
-        run: node scripts/seed.mjs ${{ inputs.force && '--force' || '' }}
+        run: node scripts/seed.mjs ${{ inputs.force && '--force' || '' }} ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
         env:
           SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
           SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}

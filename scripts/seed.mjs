@@ -41,10 +41,16 @@ for (const c of fb.clinics) { const { slug: sl, ...rest } = c; docs.push({ _id: 
 fb.faqs.forEach((f, i) => docs.push({ _id: `faq-${i + 1}`, _type: 'faq', ...f }));
 fb.stories.forEach((s, i) => docs.push({ _id: `story-${i + 1}`, _type: 'story', ...s }));
 fb.packages.forEach((p, i) => docs.push({ _id: `package-${i + 1}`, _type: 'package', ...p }));
-for (const p of fb.posts) docs.push({ _id: `post-${p.slug}`, _type: 'post', title: p.title, slug: slug(p.slug), publishedAt: p.publishedAt, excerpt: p.excerpt, body: p.body,
+for (const p of fb.posts) docs.push({ _id: `post-${p.slug}`, _type: 'post', title: p.title, slug: slug(p.slug), publishedAt: p.publishedAt, excerpt: p.excerpt, body: p.body, cover: await image(p.cover),
   service: p.service ? { _type: 'reference', _ref: `service-${p.service}` } : undefined, seo: { _type: 'seo', ...p.seo } });
 
+// --only=post-a,post-b يرفع العناصر دي بس (مفيد لإضافة مقالات جديدة من غير ما نلمس الباقي)
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice(7).split(',').map((x) => x.trim()).filter(Boolean) : null;
+const selected = only ? docs.filter((d) => only.includes(d._id)) : docs;
+if (only && selected.length !== only.length) console.warn('مش لاقي:', only.filter((id) => !docs.some((d) => d._id === id)));
+
 const tx = client.transaction();
-for (const d of docs) force ? tx.createOrReplace(d) : tx.createIfNotExists(d);
+for (const d of selected) force ? tx.createOrReplace(d) : tx.createIfNotExists(d);
 await tx.commit();
-console.log(`تم: ${docs.length} عنصر ${force ? '(استبدال)' : '(الموجود اتساب زي ما هو)'}`);
+console.log(`تم: ${selected.length} عنصر ${force ? '(استبدال)' : '(الموجود اتساب زي ما هو)'}`);
