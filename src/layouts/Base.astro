@@ -40,6 +40,9 @@ const ld = [physician, ...jsonLd];
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script is:inline>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PSKV5BC8');</script>
+  <!-- End Google Tag Manager -->
   <meta name="facebook-domain-verification" content="ykgh5q6cbc00g65v5wmhuqtotnbv7v" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{metaTitle}</title>
@@ -64,6 +67,9 @@ const ld = [physician, ...jsonLd];
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSKV5BC8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <Header settings={settings} current={current} />
   <slot />
   <Footer settings={settings} />
@@ -101,6 +107,40 @@ const ld = [physician, ...jsonLd];
       const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       try { navigator.clipboard.writeText(el.textContent).then(ok, sel); } catch { sel(); }
     }));
+  </script>
+  <!-- أحداث التتبع (بتروح لـ GTM عن طريق dataLayer) -->
+  <script is:inline>
+  (function(){
+    var dl = window.dataLayer = window.dataLayer || [];
+    var pageType = location.pathname.indexOf('/saudi') === 0 ? 'saudi' : (location.pathname.indexOf('/services/') === 0 ? 'service' : (location.pathname.indexOf('/blog') === 0 ? 'blog' : (location.pathname === '/' ? 'home' : 'other')));
+    var where = function (el) {
+      if (el.closest('#bookForm')) return 'booking_form';
+      if (el.classList.contains('fab')) return 'floating_button';
+      if (el.closest('header')) return 'header';
+      if (el.closest('footer')) return 'footer';
+      var sec = el.closest('section[id]'); return sec ? sec.id : 'body';
+    };
+    var val = function (id) { var e = document.getElementById(id); return e ? e.value : undefined; };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a,button');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var base = { link_location: where(a), page_type: pageType, link_text: (a.textContent || '').trim().slice(0, 80) };
+      if (a.id === 'sendWa') {
+        dl.push(Object.assign({ event: 'booking_form_submit', contact_method: 'whatsapp', clinic_branch: val('f-branch'), service_type: val('f-service') }, base));
+        return;
+      }
+      if (/wa\.me|whatsapp/i.test(href)) { dl.push(Object.assign({ event: 'whatsapp_click', contact_method: 'whatsapp' }, base)); return; }
+      if (href.indexOf('tel:') === 0) { dl.push(Object.assign({ event: 'phone_click', contact_method: 'phone', phone_number: href.slice(4) }, base)); return; }
+      if (a.classList.contains('copy')) { dl.push(Object.assign({ event: 'phone_copy', contact_method: 'phone' }, base)); return; }
+      if (/facebook\.com|instagram\.com|tiktok\.com|youtube\.com/i.test(href)) { dl.push(Object.assign({ event: 'social_click', social_network: (href.match(/(facebook|instagram|tiktok|youtube)/i) || [])[1] }, base)); return; }
+      if (/google\.[a-z.]+\/maps|maps\.app\.goo|goo\.gl\/maps/i.test(href)) { dl.push(Object.assign({ event: 'map_click' }, base)); }
+    }, true);
+    var started = false;
+    document.addEventListener('focusin', function (e) {
+      if (!started && e.target.closest && e.target.closest('#bookForm')) { started = true; dl.push({ event: 'booking_form_start', page_type: pageType }); }
+    });
+  })();
   </script>
 </body>
 </html>
