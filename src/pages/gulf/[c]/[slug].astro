@@ -1,0 +1,10 @@
+---
+// صفحات إعلانات الخليج لكل خدمة: /gulf/sa/ivf-infertility/ ، /gulf/om/fibroids/ ...
+import ConsultLanding from '../../../components/ConsultLanding.astro';
+import { landings, gulf } from '../../../content/landings.mjs';
+export function getStaticPaths() {
+  return Object.keys(gulf).flatMap((c) => landings.map((l) => ({ params: { c, slug: l.slug }, props: { l, code: c } })));
+}
+const { l, code } = Astro.props;
+---
+<ConsultLanding l={l} code={code} />

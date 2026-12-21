@@ -1,0 +1,212 @@
+---
+// صفحة هبوط لكل خدمة: الهدف إن الست اللي عندها العرض تحجز استشارة أونلاين مع الدكتور.
+// نفس الصفحة بتتعمل نسخة لكل دولة خليج (code = sa | om | bh) لإعلانات الخليج: /gulf/sa/ivf-infertility/
+import VideoGrid from './VideoGrid.astro';
+import { videosFor } from '../content/shorts.mjs';
+import Base from '../layouts/Base.astro';
+import { getData, img } from '../lib/data.mjs';
+import { onlineConsult, gulf } from '../content/landings.mjs';
+
+const { l, code } = Astro.props;
+const country = code ? gulf[code] : null;
+const price = country ? onlineConsult.priceGulf : onlineConsult.price;
+const { settings, home, cases, clinics } = await getData();
+const site = settings.siteUrl.replace(/\/$/, '');
+const url = country ? `${site}/gulf/${code}/${l.slug}/` : `${site}/consult/${l.slug}/`;
+const waText = (extra = '') => `السلام عليكم، ${country ? `أنا من ${country.name}، ` : ''}حابة أحجز استشارة أونلاين مع ${settings.doctorName} بخصوص ${l.topic}${extra}`;
+const wa = (t) => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(t)}`;
+const waMain = wa(waText());
+const reels = (cases || []).filter((c) => c.service === l.slug && c.youtubeId);
+const allVids = videosFor(l.slug).length ? videosFor(l.slug) : l.videos;
+const branches = clinics.map((c) => c.locality || c.city).join(' و');
+const cairo = clinics.find((c) => /التجمع/.test(c.name)) || clinics[0];
+const journey = country ? [
+  { t: 'الاستشارة الأونلاين', d: `من بيتك في ${country.name}، وبعدها تعرفي حالتك محتاجة علاج ولا متابعة بس.` },
+  { t: 'التحضير قبل السفر', d: 'تعملي التحاليل المطلوبة في بلدك وتبعتي النتايج، ونحدد ميعاد بدء العلاج.' },
+  { t: 'زيارة القاهرة', d: `في ${cairo?.name || 'عيادة التجمع الخامس'} خلف المستشفى الجوي، قريبة من مطار القاهرة، وعدد أيام الإقامة بيتحدد من الأول حسب حالتك.` },
+  { t: 'المتابعة بعد الرجوع', d: 'المتابعة بتكمل أونلاين بعد ما ترجعي لحد النتيجة.' },
+] : [];
+const gulfFaqs = country ? [
+  { q: 'أدفع إزاي وأنا برة مصر؟', a: 'بتحويل بنكي أو محفظة إلكترونية، وتفاصيل الدفع بتوصلك على واتساب لما الميعاد يتأكد.' },
+  { q: 'لازم أسافر مصر؟', a: 'لأ. حالات كتير بتكفيها الاستشارة والمتابعة أونلاين. السفر بيكون بس لو حالتك محتاجة إجراء أو علاج في العيادة، والدكتور بيوضحلك ده في الاستشارة.' },
+  { q: 'لو احتجت علاج، هقعد في مصر كام يوم؟', a: 'بيختلف حسب الحالة ونوع العلاج، والدكتور بيحدده معاكي في الاستشارة قبل ما تحجزي السفر.' },
+] : [];
+
+const seo = {
+  metaTitle: `${l.service}: استشارة أونلاين مع ${settings.doctorName}${country ? ` من ${country.name}` : ''}`,
+  metaDescription: `${l.h1} ${l.hl} احجزي استشارة أونلاين بالفيديو مع ${settings.doctorName} بـ${price}، يراجع تحاليلك ويحددلك الخطوة الصح.`,
+  noIndex: !!country,
+};
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'MedicalWebPage', url, name: seo.metaTitle,
+    about: { '@type': 'MedicalCondition', name: l.service },
+    reviewedBy: { '@id': site + '/#physician' },
+    mainEntity: { '@type': 'MedicalProcedure', name: 'استشارة أونلاين بالفيديو', offers: country ? { '@type': 'Offer', price: onlineConsult.priceGulfNum, priceCurrency: 'USD' } : { '@type': 'Offer', price: '500', priceCurrency: 'EGP' } },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...l.faqs, ...gulfFaqs].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ...allVids.map((v) => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.t, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/shorts/${v.id}`, uploadDate: '2026-11-01', description: `${v.t} — ${settings.doctorName}` })),
+];
+---
+<Base seo={seo} title={seo.metaTitle} description={seo.metaDescription} jsonLd={ld}>
+<main class:list={["lp", { gulf: country }]} data-topic={l.topic} data-geo={code}>
+  <section class="hero wrap lp-hero" aria-labelledby="h1">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <span class="kicker rise" style="--d:0ms"><span class="dot pulse"></span>{l.kicker} · {country ? `لمريضات ${country.name}` : 'استشارة أونلاين'}</span>
+      <h1 id="h1" class="rise" style="--d:90ms">{l.h1}<br><span class="hl">{l.hl}</span></h1>
+      <p class="lede rise" style="--d:200ms">{l.lede}</p>
+      <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>مع د. أحمد نفسه</span><span><i class="dot"></i>{country ? `من بيتك في ${country.name}` : 'من بيتك بالفيديو'}</span><span><i class="dot"></i>بـ<span data-price>{price}</span> بس</span></div>
+      <div class="ctas rise" style="--d:320ms">
+        <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="hero">احجزي استشارتك الأونلاين</a>
+        <a class="btn btn-soft" href="#check">اعرفي حالتك الأول</a>
+      </div>
+    </div>
+    <div class="stage rise" id="stage" style="--d:120ms">
+      <div class="blobring"></div>
+      <div class="blobframe"><img src={img(home.heroImage, 900)} alt={`${settings.doctorName}`} width="760" height="848" fetchpriority="high"></div>
+      <span class="float f-circle" data-depth="18"></span>
+      <span class="float f-dot" data-depth="30"></span>
+      <div class="chip"><span class="dot pulse"></span><div><b>{settings.doctorName}</b>{settings.role}</div></div>
+    </div>
+  </section>
+
+  <section id="check" class="wrap lp-check" aria-labelledby="ck-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>دقيقة واحدة</span>
+      <h2 id="ck-h">تعرفي نفسك في الكلام ده؟</h2>
+      <p class="lede">دوسي على اللي بيحصل معاكي.</p>
+    </div>
+    <div class="ck-grid">
+      {l.symptoms.map((s, i) => (
+        <button type="button" class="ck" data-reveal={i % 3} aria-pressed="false"><span class="ck-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>{s}</button>
+      ))}
+    </div>
+    <div class="ck-result" aria-live="polite" data-reveal>
+      <p class="ck-msg" data-empty="اختاري اللي ينطبق عليكي، وهنقولك الخطوة الجاية." data-some="عندك {n} من العلامات دي. ده سبب كافي تتكلمي مع الدكتور وتفهمي حالتك بدل ما تفضلي تخمّني.">اختاري اللي ينطبق عليكي، وهنقولك الخطوة الجاية.</p>
+      <a class="btn btn-main ck-cta" href={waMain} target="_blank" rel="noopener" data-cta="checker" data-base={waText()}>احكي للدكتور في استشارة أونلاين</a>
+    </div>
+  </section>
+
+  <section class="lp-truths" aria-labelledby="tr-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="kicker"><span class="dot pulse"></span>كلام مهم تعرفيه</span>
+        <h2 id="tr-h">اللي بيتقال… والحقيقة</h2>
+      </div>
+      <div class="truths">
+        {l.truths.map((t, i) => (
+          <article class="truth" data-reveal={i}>
+            <p class="myth"><span>بيتقال</span>{t.myth}</p>
+            <p class="fact"><span>الحقيقة</span>{t.fact}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lp-videos" aria-labelledby="vd-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>من قناة الدكتور</span>
+      <h2 id="vd-h">اسمعي من د. أحمد بنفسه</h2>
+      <p class="lede">فيديوهات قصيرة بيجاوب فيها على أكتر الأسئلة اللي بتوصله عن {l.topic}.</p>
+    </div>
+    <VideoGrid videos={allVids} reels={reels} />
+    <div class="lp-mid-cta" data-reveal><p>عندك سؤال الفيديوهات مجاوبتش عليه؟ اسأليه للدكتور مباشرة.</p><a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="videos">احجزي استشارة أونلاين</a></div>
+  </section>
+
+  <section class="lp-how" aria-labelledby="hw-h">
+    <div class="wrap how-grid">
+      <div>
+        <div class="head" data-reveal>
+          <span class="kicker"><span class="dot pulse"></span>الاستشارة الأونلاين</span>
+          <h2 id="hw-h">3 خطوات وتعرفي حالتك فين</h2>
+        </div>
+        <ol class="how">
+          {onlineConsult.steps.map((s, i) => <li data-reveal={i}><b>{s.t}</b><span>{s.d}</span></li>)}
+        </ol>
+      </div>
+      <div class="gets" data-reveal="1">
+        <span class="price"><small>سعر الاستشارة</small><span data-price>{price}</span></span>
+        <h3>هتطلعي من الاستشارة بـ:</h3>
+        <ul>{l.gets.map((g) => <li>{g}</li>)}</ul>
+        <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="how">احجزي ميعادك على واتساب</a>
+        {country ? <p class="note">الدفع بتحويل بنكي أو محفظة إلكترونية. ولو حالتك محتاجة علاج، بنرتبلك زيارة عيادة القاهرة بخطة واضحة.</p> : <p class="note">ولو حالتك محتاجة كشف، تقدري تكملي مع الدكتور في عيادة {branches}.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lp-doc" aria-labelledby="dc-h">
+    <div class="doc-card" data-reveal>
+      <div class="doc-pic"><img src={img(home.aboutImage, 700)} alt={`${settings.doctorName} في العيادة`} loading="lazy" width="700" height="466"></div>
+      <div class="doc-txt">
+        <span class="kicker"><span class="dot pulse"></span>هتتكلمي مع مين؟</span>
+        <h2 id="dc-h">{settings.doctorName}</h2>
+        <p class="role">{settings.role}</p>
+        <p>{home.aboutText}</p>
+        <a class="link" href={`/services/${l.slug}/`}>اعرفي أكتر عن {l.service} ←</a>
+      </div>
+    </div>
+  </section>
+
+  {country && <section class="lp-journey" aria-labelledby="jr-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="kicker"><span class="dot pulse"></span>لو حالتك محتاجة علاج</span>
+        <h2 id="jr-h">من {country.name} لعيادة القاهرة، بخطة واضحة</h2>
+        <p class="lede">السفر مش أول خطوة. الاستشارة الأول، وبعدها تقرري وإنتي فاهمة كل حاجة.</p>
+      </div>
+      <ol class="journey">
+        {journey.map((j, i) => <li data-reveal={i}><span class="jn">{i + 1}</span><b>{j.t}</b><span>{j.d}</span></li>)}
+      </ol>
+    </div>
+  </section>}
+
+  <section class="wrap lp-faq" aria-labelledby="fq-h">
+    <div class="head" data-reveal><h2 id="fq-h">أسئلة قبل ما تحجزي</h2></div>
+    <div class="faq" data-reveal>
+      {l.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {gulfFaqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <details><summary>الاستشارة الأونلاين بكام؟</summary><p><span data-price>{price}</span>، بالفيديو مع د. أحمد نفسه.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap lp-final" data-reveal>
+    <div class="final">
+      <h2>ماتفضليش تخمّني لوحدك</h2>
+      <p>احجزي استشارة أونلاين مع {settings.doctorName} واعرفي حالتك والخطوة الجاية بوضوح.</p>
+      <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="final">احجزي استشارتك الأونلاين (<span data-price>{price}</span>)</a>
+    </div>
+  </section>
+</main>
+
+<a class="lp-sticky btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="sticky">احجزي استشارة أونلاين · <span data-price>{price}</span></a>
+
+
+<script>
+  const wa = document.querySelector('.ck-cta');
+  const msg = document.querySelector('.ck-msg');
+  const picks = [...document.querySelectorAll('.ck')];
+  const update = () => {
+    const on = picks.filter((b) => b.getAttribute('aria-pressed') === 'true');
+    msg.textContent = on.length ? msg.dataset.some.replace('{n}', on.length) : msg.dataset.empty;
+    document.querySelector('.lp-check')?.classList.toggle('has-picks', on.length > 0);
+    if (wa) {
+      const extra = on.length ? `. عندي: ${on.map((b) => b.textContent.trim()).join('، ')}` : '';
+      const u = new URL(wa.href); u.searchParams.set('text', wa.dataset.base + extra); wa.href = u.toString().replace(/\+/g, '%20');
+    }
+  };
+  picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); update(); }));
+
+  // زرار الحجز الثابت يظهر بعد الهيرو
+  const sticky = document.querySelector('.lp-sticky');
+  const hero = document.querySelector('.lp-hero');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting)).observe(hero);
+  }
+  // تتبع الضغط على أزرار الحجز (Google Tag Manager)
+  document.querySelectorAll('[data-cta]').forEach((a) => a.addEventListener('click', () => {
+    (window as any).dataLayer?.push({ event: 'consult_click', cta: (a as HTMLElement).dataset.cta, topic: document.querySelector('.lp')?.getAttribute('data-topic') });
+  }));
+</script>
+</Base>
