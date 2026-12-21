@@ -167,7 +167,7 @@ const ld = [
     document.querySelector('.lp-check')?.classList.toggle('has-picks', on.length > 0);
     if (wa) {
       const extra = on.length ? `. عندي: ${on.map((b) => b.textContent.trim()).join('، ')}` : '';
-      const u = new URL(wa.href); u.searchParams.set('text', wa.dataset.base + extra); wa.href = u.toString();
+      const u = new URL(wa.href); u.searchParams.set('text', wa.dataset.base + extra); wa.href = u.toString().replace(/\+/g, '%20');
     }
   };
   picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); update(); }));

@@ -92,14 +92,14 @@ const ld = [physician, ...jsonLd];
       document.documentElement.dataset.geo = geo;
       document.querySelectorAll('[data-price]').forEach((el) => { el.textContent = GULF_PRICE; });
       if (!document.querySelector('main.gulf')) document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((a) => {
-        try { const u = new URL(a.href); const t = u.searchParams.get('text') || ''; if (!t.includes(GULF[geo].name)) { u.searchParams.set('text', t.includes('السلام عليكم،') ? t.replace('السلام عليكم،', `السلام عليكم، أنا من ${GULF[geo].name}،`) : `أنا من ${GULF[geo].name}. ${t}`); a.href = u.toString(); if (a.dataset.base) a.dataset.base = u.searchParams.get('text') || ''; } } catch {}
+        try { const u = new URL(a.href); const t = u.searchParams.get('text') || ''; if (!t.includes(GULF[geo].name)) { u.searchParams.set('text', t.includes('السلام عليكم،') ? t.replace('السلام عليكم،', `السلام عليكم، أنا من ${GULF[geo].name}،`) : `أنا من ${GULF[geo].name}. ${t}`); a.href = u.toString().replace(/\+/g, '%20'); if (a.dataset.base) a.dataset.base = u.searchParams.get('text') || ''; } } catch {}
       });
     }
-    // تتبع كل ضغطة على واتساب (GTM): event=whatsapp_click + الدولة + مكان الزرار
+    // تتبع كل ضغطة على واتساب (GTM): event=wa_lead + الدولة + مكان الزرار
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest?.('a[href*="wa.me/"]') as HTMLAnchorElement | null;
       if (!a) return;
-      (window as any).dataLayer?.push({ event: 'whatsapp_click', cta: a.dataset.cta || 'other', geo: geo || 'eg', page_type: location.pathname.split('/')[1] || 'home', topic: document.querySelector('main')?.getAttribute('data-topic') || '' });
+      (window as any).dataLayer?.push({ event: 'wa_lead', cta: a.dataset.cta || 'other', geo: geo || 'eg', page_type: location.pathname.split('/')[1] || 'home', topic: document.querySelector('main')?.getAttribute('data-topic') || '' });
     });
 
     // أي زرار عليه data-yt بيشغّل فيديو اليوتيوب جوه الموقع
