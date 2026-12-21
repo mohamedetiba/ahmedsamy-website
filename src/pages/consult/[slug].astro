@@ -15,7 +15,8 @@ const url = `${site}/consult/${l.slug}/`;
 const waText = (extra = '') => `السلام عليكم، حابة أحجز استشارة أونلاين مع ${settings.doctorName} بخصوص ${l.topic}${extra}`;
 const wa = (t) => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(t)}`;
 const waMain = wa(waText());
-const reels = (cases || []).filter((c) => c.service === l.slug && c.videoUrl);
+const reels = (cases || []).filter((c) => c.service === l.slug && c.youtubeId);
+const vids = l.videos.filter((v) => !reels.some((r) => r.youtubeId === v.id));
 const branches = clinics.map((c) => c.locality || c.city).join(' و');
 
 const seo = {
@@ -97,17 +98,17 @@ const ld = [
       <p class="lede">فيديوهات قصيرة بيجاوب فيها على أكتر الأسئلة اللي بتوصله عن {l.topic}.</p>
     </div>
     <div class="vids">
-      {l.videos.map((v, i) => (
+      {vids.map((v, i) => (
         <button type="button" class="vid" data-yt={v.id} data-reveal={i % 4} aria-label={`شغّلي فيديو: ${v.t}`}>
           <span class="vid-media"><img src={`https://i.ytimg.com/vi/${v.id}/oar2.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`} alt="" loading="lazy" width="270" height="480"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
           <span class="vid-t">{v.t}</span>
         </button>
       ))}
       {reels.map((c, i) => (
-        <a class="vid reel" href={c.videoUrl} target="_blank" rel="noopener" data-reveal={(l.videos.length + i) % 4}>
-          <span class="vid-media">{c.thumbnail && <img src={img(c.thumbnail, 540)} alt="" loading="lazy" width="270" height="338">}<span class="vid-tag">حالة حقيقية · فيسبوك</span></span>
+        <button type="button" class="vid reel" data-yt={c.youtubeId} data-reveal={(vids.length + i) % 4} aria-label={`شغّلي فيديو: ${c.title}`}>
+          <span class="vid-media"><img src={c.thumbnail ? img(c.thumbnail, 540) : `https://i.ytimg.com/vi/${c.youtubeId}/oar2.jpg`} alt="" loading="lazy" width="270" height="480"><span class="vid-tag">حالة حقيقية</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
           <span class="vid-t">{c.title}</span>
-        </a>
+        </button>
       ))}
     </div>
     <div class="lp-mid-cta" data-reveal><p>عندك سؤال الفيديوهات مجاوبتش عليه؟ اسأليه للدكتور مباشرة.</p><a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="videos">احجزي استشارة أونلاين</a></div>
@@ -166,10 +167,6 @@ const ld = [
 
 <a class="lp-sticky btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="sticky">احجزي استشارة أونلاين · {onlineConsult.price}</a>
 
-<dialog class="vid-modal" aria-label="فيديو">
-  <button type="button" class="vid-close" aria-label="إغلاق">×</button>
-  <div class="vid-frame"></div>
-</dialog>
 
 <script>
   const wa = document.querySelector('.ck-cta');
@@ -185,18 +182,6 @@ const ld = [
     }
   };
   picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); update(); }));
-
-  const dlg = document.querySelector('.vid-modal');
-  const frame = dlg?.querySelector('.vid-frame');
-  document.querySelectorAll('.vid[data-yt]').forEach((b) => b.addEventListener('click', () => {
-    if (!dlg || !frame) return;
-    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="فيديو" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    dlg.showModal();
-  }));
-  const close = () => { if (frame) frame.innerHTML = ''; dlg?.close(); };
-  dlg?.querySelector('.vid-close')?.addEventListener('click', close);
-  dlg?.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  dlg?.addEventListener('close', () => { if (frame) frame.innerHTML = ''; });
 
   // زرار الحجز الثابت يظهر بعد الهيرو
   const sticky = document.querySelector('.lp-sticky');

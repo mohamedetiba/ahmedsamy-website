@@ -243,3 +243,13 @@ header.site.scrolled .nav{background:rgba(255,255,255,.9);box-shadow:0 14px 34px
 .vid.reel .vid-media{background:#3a1c38}
 .vid.reel .vid-media img{object-fit:contain}
 .vid.reel .vid-media::after{display:none}
+/* كروت الحالات كزرار بيشغّل اليوتيوب جوه الموقع */
+button.case{font:inherit;text-align:start;padding:0;cursor:pointer;width:100%}
+button.case:focus-visible{outline:3px solid var(--orchid-2);outline-offset:3px}
+.case-media.yt-thumb img{object-position:center 30%}
+.case-media.yt-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,20,45,.82) 0%,rgba(43,20,45,.15) 48%,transparent 70%)}
+.case-media.yt-thumb .case-play{position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:2}
+.case-hook{position:absolute;inset:auto 0 0 0;z-index:2;padding:18px 18px 20px;color:#fff;display:grid;gap:8px}
+.case-hook b{font-size:1.15rem;line-height:1.5;font-weight:800}
+.case-hook mark{background:none;color:#ffc7ea}
+.case-chip{justify-self:start;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}

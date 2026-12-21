@@ -47,7 +47,7 @@ const Q = {
   faqs: `*[_type=="faq"]|order(order asc){order, q, a}`,
   stories: `*[_type=="story"]|order(order asc){order, badge, badgeUnit, type, title, before, turn, after, text}`,
   packages: `*[_type=="package"]|order(order asc){order, title, forWho, items}`,
-  cases: `*[_type=="caseVideo" && defined(videoUrl)]|order(order asc){order, operation, title, summary, videoUrl, thumbnail, "service": service->slug.current}`,
+  cases: `*[_type=="caseVideo" && (defined(youtubeId) || defined(videoUrl))]|order(order asc){order, operation, title, summary, youtubeId, hook, videoUrl, thumbnail, "service": service->slug.current}`,
   posts: `*[_type=="post" && defined(slug.current)]|order(publishedAt desc){"slug": slug.current, publishedAt, title, excerpt, cover, body, "service": service->slug.current, ${seoFields}}`,
 };
 
