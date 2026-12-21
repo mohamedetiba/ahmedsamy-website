@@ -1,4 +1,6 @@
 ---
+import VideoGrid from '../../components/VideoGrid.astro';
+import { videosFor } from '../../content/shorts.mjs';
 // صفحة هبوط لكل خدمة: الهدف إن الست اللي عندها العرض تحجز استشارة أونلاين مع الدكتور
 import Base from '../../layouts/Base.astro';
 import { getData, img } from '../../lib/data.mjs';
@@ -16,7 +18,7 @@ const waText = (extra = '') => `السلام عليكم، حابة أحجز اس
 const wa = (t) => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(t)}`;
 const waMain = wa(waText());
 const reels = (cases || []).filter((c) => c.service === l.slug && c.youtubeId);
-const vids = l.videos.filter((v) => !reels.some((r) => r.youtubeId === v.id));
+const allVids = videosFor(l.slug).length ? videosFor(l.slug) : l.videos;
 const branches = clinics.map((c) => c.locality || c.city).join(' و');
 
 const seo = {
@@ -31,7 +33,7 @@ const ld = [
     mainEntity: { '@type': 'MedicalProcedure', name: 'استشارة أونلاين بالفيديو', offers: { '@type': 'Offer', price: '500', priceCurrency: 'EGP' } },
   },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: l.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-  ...l.videos.map((v) => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.t, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/shorts/${v.id}`, uploadDate: '2026-11-01', description: `${v.t} — ${settings.doctorName}` })),
+  ...allVids.map((v) => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.t, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, contentUrl: `https://www.youtube.com/shorts/${v.id}`, uploadDate: '2026-11-01', description: `${v.t} — ${settings.doctorName}` })),
 ];
 ---
 <Base seo={seo} title={seo.metaTitle} description={seo.metaDescription} jsonLd={ld}>
@@ -97,20 +99,7 @@ const ld = [
       <h2 id="vd-h">اسمعي من د. أحمد بنفسه</h2>
       <p class="lede">فيديوهات قصيرة بيجاوب فيها على أكتر الأسئلة اللي بتوصله عن {l.topic}.</p>
     </div>
-    <div class="vids">
-      {vids.map((v, i) => (
-        <button type="button" class="vid" data-yt={v.id} data-reveal={i % 4} aria-label={`شغّلي فيديو: ${v.t}`}>
-          <span class="vid-media"><img src={`https://i.ytimg.com/vi/${v.id}/oar2.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`} alt="" loading="lazy" width="270" height="480"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
-          <span class="vid-t">{v.t}</span>
-        </button>
-      ))}
-      {reels.map((c, i) => (
-        <button type="button" class="vid reel" data-yt={c.youtubeId} data-reveal={(vids.length + i) % 4} aria-label={`شغّلي فيديو: ${c.title}`}>
-          <span class="vid-media"><img src={c.thumbnail ? img(c.thumbnail, 540) : `https://i.ytimg.com/vi/${c.youtubeId}/oar2.jpg`} alt="" loading="lazy" width="270" height="480"><span class="vid-tag">حالة حقيقية</span><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
-          <span class="vid-t">{c.title}</span>
-        </button>
-      ))}
-    </div>
+    <VideoGrid videos={allVids} reels={reels} />
     <div class="lp-mid-cta" data-reveal><p>عندك سؤال الفيديوهات مجاوبتش عليه؟ اسأليه للدكتور مباشرة.</p><a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="videos">احجزي استشارة أونلاين</a></div>
   </section>
 

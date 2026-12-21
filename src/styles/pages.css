@@ -253,3 +253,9 @@ button.case:focus-visible{outline:3px solid var(--orchid-2);outline-offset:3px}
 .case-hook b{font-size:1.15rem;line-height:1.5;font-weight:800}
 .case-hook mark{background:none;color:#ffc7ea}
 .case-chip{justify-self:start;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+/* شبكة الفيديوهات: إظهار أول مجموعة والباقي بزرار */
+.vids.collapsed .vid:nth-child(n+9){display:none}
+.vids-more{display:flex;justify-content:center;margin-top:22px}
+.svc-videos{margin-block:56px}
+.svc-videos h2{margin-bottom:8px}
+.svc-videos .lede{margin-bottom:22px}

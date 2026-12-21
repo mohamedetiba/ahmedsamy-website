@@ -1,0 +1,21 @@
+---
+// شبكة فيديوهات اليوتيوب: بتشتغل جوه الموقع، وبيظهر أول {initial} والباقي بزرار
+import { img } from '../lib/data.mjs';
+const { videos = [], reels = [], initial = 8 } = Astro.props;
+const items = [
+  ...reels.map((c) => ({ id: c.youtubeId, t: c.title, thumb: c.thumbnail ? img(c.thumbnail, 540) : null, real: true })),
+  ...videos.filter((v) => !reels.some((r) => r.youtubeId === v.id)),
+];
+const extra = items.length - initial;
+---
+{items.length > 0 && <>
+  <div class:list={['vids', { collapsed: extra > 0 }]} style={`--vis:${initial}`}>
+    {items.map((v, i) => (
+      <button type="button" class:list={['vid', { reel: v.real }]} data-yt={v.id} data-reveal={i < initial ? i % 4 : undefined} aria-label={`شغّلي فيديو: ${v.t}`}>
+        <span class="vid-media"><img src={v.thumb || `https://i.ytimg.com/vi/${v.id}/oar2.jpg`} onerror={v.thumb ? undefined : `this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`} alt="" loading="lazy" width="270" height="480">{v.real && <span class="vid-tag">حالة حقيقية</span>}<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="vid-t">{v.t}</span>
+      </button>
+    ))}
+  </div>
+  {extra > 0 && <div class="vids-more"><button type="button" class="btn btn-soft" onclick="const g=this.parentElement.previousElementSibling;g.classList.remove('collapsed');this.parentElement.remove()">شوفي {extra} فيديو كمان ↓</button></div>}
+</>}

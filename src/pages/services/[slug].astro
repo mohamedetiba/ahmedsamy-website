@@ -1,4 +1,6 @@
 ---
+import VideoGrid from '../../components/VideoGrid.astro';
+import { videosFor } from '../../content/shorts.mjs';
 import Base from '../../layouts/Base.astro';
 import Book from '../../components/Book.astro';
 import CaseGallery from '../../components/CaseGallery.astro';
@@ -53,6 +55,12 @@ const html = richText(s.body);
   {svcCases.length > 0 && <section class="svc-cases" aria-labelledby="sc-h">
     <h2 id="sc-h" data-reveal>حالات من العيادة بالفيديو</h2>
     <CaseGallery cases={svcCases} />
+  </section>}
+
+  {videosFor(s.slug).length > 0 && <section class="svc-videos" aria-labelledby="sv-h">
+    <h2 id="sv-h" data-reveal>اسمعي من د. أحمد بنفسه</h2>
+    <p class="lede" data-reveal>فيديوهات قصيرة بيجاوب فيها الدكتور على أكتر الأسئلة اللي بتوصله عن {s.title}.</p>
+    <VideoGrid videos={videosFor(s.slug).filter((v) => !svcCases.some((c) => c.youtubeId === v.id))} />
   </section>}
 
   <section class="more-services" aria-labelledby="ms-h">
