@@ -146,9 +146,9 @@ export const services = [
 
 export const clinics = [
   {
-    slug: 'mansoura-talkha', order: 1, city: 'المنصورة', name: 'عيادة طلخا',
-    address: 'طلخا، شارع صلاح سالم، أعلى شركة WE، الدور الثاني',
-    region: 'الدقهلية', locality: 'طلخا',
+    slug: 'mansoura-talkha', order: 1, city: 'المنصورة', name: 'عيادة المنصورة',
+    address: 'المنصورة – طلخا، شارع صلاح سالم، أعلى شركة WE، الدور الثاني',
+    region: 'الدقهلية', locality: 'المنصورة',
     days: ['السبت', 'الإثنين', 'الأربعاء'], hours: '2 ظهرًا – 7 مساءً', opens: '14:00', closes: '19:00',
     daysEn: ['Saturday', 'Monday', 'Wednesday'],
     mapUrl: 'https://maps.app.goo.gl/WvnbzMnQdKqC5kuA7',
