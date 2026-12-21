@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Book from '../../components/Book.astro';
 import CaseGallery from '../../components/CaseGallery.astro';
 import { getData, img, richText, waBook } from '../../lib/data.mjs';
+import { landings } from '../../content/landings.mjs';
 
 export async function getStaticPaths() {
   const { services } = await getData();
@@ -34,7 +35,7 @@ const html = richText(s.body);
     <h1 class="rise" style="--d:90ms">{s.title}</h1>
     <p class="lede rise" style="--d:180ms">{s.short}</p>
     {s.points?.length > 0 && <div class="chips rise" style="--d:260ms">{s.points.map((p) => <span><i class="dot"></i>{p}</span>)}</div>}
-    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href={waBook(settings, s.title)} target="_blank" rel="noopener">احجزي موعدك على واتساب</a><a class="btn btn-soft" href="#book">اختاري العيادة والميعاد</a></div>
+    <div class="ctas rise" style="--d:320ms"><a class="btn btn-main" href={waBook(settings, s.title)} target="_blank" rel="noopener">احجزي موعدك على واتساب</a><a class="btn btn-soft" href="#book">اختاري العيادة والميعاد</a>{landings.some((x) => x.slug === s.slug) && <a class="btn btn-soft" href={`/consult/${s.slug}/`}>استشارة أونلاين من بيتك</a>}</div>
   </section>
 
   <div class="article-grid">
