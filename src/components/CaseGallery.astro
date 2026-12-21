@@ -17,7 +17,7 @@ const yt = (id) => `https://i.ytimg.com/vi/${id}/oar2.jpg`;
         <Tag class="case" data-reveal={i % 4} {...attrs}>
           <span class:list={['case-media', { 'has-thumb': thumb, 'yt-thumb': thumb && !custom }]}>
             {thumb ? <img src={thumb} alt={c.title} loading="lazy" width="1080" height="1350" onerror={c.youtubeId && !custom ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${c.youtubeId}/hqdefault.jpg'` : undefined} /> : <span class="case-blob" aria-hidden="true"></span>}
-            {!custom && c.hook && <span class="case-hook"><span class="case-chip">{c.operation || 'حالة حقيقية'}</span><b set:html={c.hook} /></span>}
+            {!thumb && c.hook && <span class="case-hook"><span class="case-chip">{c.operation || 'حالة حقيقية'}</span><b set:html={c.hook} /></span>}
             {!custom && <span class="case-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>}
           </span>
           <span class="case-body">
