@@ -1,0 +1,217 @@
+---
+// صفحة هبوط إعلانات الخليج. الهدف الأساسي: حجز استشارة أونلاين بالفيديو.
+// بعد الاستشارة، لو الحالة محتاجة، الدكتور بيرتب زيارة مصر.
+import Base from '../../layouts/Base.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import CaseGallery from '../../components/CaseGallery.astro';
+import { getData, img } from '../../lib/data.mjs';
+import { onlineConsult, gulf } from '../../content/landings.mjs';
+import { videosFor } from '../../content/shorts.mjs';
+
+export function getStaticPaths() {
+  return [{ params: { c: undefined } }, ...Object.keys(gulf).map((c) => ({ params: { c } }))];
+}
+const code = Astro.params.c;
+const country = code ? gulf[code] : null;
+const place = country ? country.name : 'الخليج';
+const { settings, clinics, home, cases } = await getData();
+const site = settings.siteUrl.replace(/\/$/, '');
+const url = `${site}/gulf/${code ? code + '/' : ''}`;
+const price = onlineConsult.priceGulf;
+const cairo = clinics.find((c) => /التجمع/.test(c.name)) || clinics[0];
+const waText = `السلام عليكم، أنا من ${place} وحابة أحجز استشارة أونلاين مع ${settings.doctorName}`;
+const wa = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waText)}`;
+const realCases = (cases || []).filter((c) => c.youtubeId);
+const vids = [...videosFor('ivf-infertility').slice(0, 10), ...videosFor('laparoscopy').slice(0, 4)];
+
+const situations = [
+  'متزوجة من سنة أو أكثر ولم يحدث حمل',
+  'جربت الحقن المجهري قبل كده ولم ينجح',
+  'قالوا لي إن مخزون المبيض ضعيف',
+  'عندي أورام ليفية أو أكياس على المبيض',
+  'عندي ألم شديد مع الدورة أو بطانة مهاجرة',
+  'حامل أو أخطط للحمل وعندي أسئلة',
+];
+const gets = [
+  'مراجعة تحاليلك وأشعتك ومحاولاتك السابقة مع الدكتور نفسه',
+  'تشخيص واضح لسبب المشكلة والخطوة الصحيحة لحالتك',
+  'قائمة بالتحاليل الناقصة تعمليها في بلدك قبل أي سفر',
+  'لو حالتك تحتاج علاج في مصر: خطة وعدد أيام إقامة واضح من البداية',
+];
+const steps = [
+  { t: 'راسلينا على واتساب', d: `اكتبي اسمك وملخص بسيط عن حالتك، ونحدد لك موعدًا يناسب توقيت ${place}.` },
+  { t: 'أرسلي تحاليلك قبل الموعد', d: 'صوّري أي تحاليل أو سونار أو تقارير عندك، حتى يراجعها الدكتور قبل المكالمة.' },
+  { t: 'مكالمة فيديو مع د. أحمد نفسه', d: 'يسمعك ويراجع حالتك ويشرح لك الخطوة القادمة بوضوح، وإذا كانت التحاليل تكفي أو تحتاجين غيرها.' },
+];
+const journey = [
+  { t: 'الاستشارة الأونلاين', d: `من بيتك في ${place}، وبعدها تعرفين هل حالتك تحتاج علاجًا أم متابعة فقط.` },
+  { t: 'التحضير قبل السفر', d: 'تعملين التحاليل المطلوبة في بلدك وترسلين النتائج، ونحدد موعد بدء العلاج.' },
+  { t: 'زيارة القاهرة', d: `في ${cairo?.name || 'عيادة التجمع الخامس'} خلف المستشفى الجوي، قريبة من مطار القاهرة، وعدد أيام الإقامة يتحدد مسبقًا حسب حالتك.` },
+  { t: 'المتابعة بعد العودة', d: 'تستمر المتابعة أونلاين بعد رجوعك حتى النتيجة.' },
+];
+const faqs = [
+  { q: 'كم سعر الاستشارة الأونلاين؟', a: `${price}، مكالمة فيديو مع ${settings.doctorName} نفسه.` },
+  { q: 'كيف أدفع وأنا خارج مصر؟', a: 'بالتحويل البنكي أو المحفظة الإلكترونية، وتفاصيل الدفع ترسل لك على واتساب عند تأكيد الموعد.' },
+  { q: 'هل لازم أسافر مصر؟', a: 'لا. كثير من الحالات تكفيها الاستشارة والمتابعة أونلاين. السفر يكون فقط إذا كانت حالتك تحتاج إجراءً أو علاجًا في العيادة، والدكتور يوضح لك ذلك في الاستشارة.' },
+  { q: 'كم يوم أحتاج أبقى في مصر لو احتجت علاجًا؟', a: 'يختلف حسب الحالة ونوع العلاج، ويحدده الدكتور معك في الاستشارة قبل أن تحجزي السفر، حتى تخططي لرحلتك بدقة.' },
+  { q: 'هل أقدر أعمل التحاليل في بلدي؟', a: `نعم. الدكتور يحدد لك التحاليل المطلوبة، تعملينها في ${place} وترسلين النتائج ليراجعها.` },
+  { q: 'كم تكلفة الحقن المجهري أو العمليات؟', a: 'التكلفة تختلف حسب الحالة والبروتوكول والأدوية، لذلك تُحدَّد بعد الاستشارة حتى تكون الأرقام دقيقة وواضحة من البداية.' },
+];
+
+const seo = {
+  metaTitle: `استشارة أونلاين مع ${settings.doctorName} من ${place} | تأخر الإنجاب والحقن المجهري`,
+  metaDescription: `وأنتِ في ${place}: استشارة فيديو مع ${settings.doctorName} بـ${price}، يراجع تحاليلك ويحدد خطة علاجك، ولو حالتك تحتاج تُرتَّب زيارتك لعيادة القاهرة بخطة واضحة.`,
+  noIndex: !!code,
+};
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'MedicalWebPage', url, name: seo.metaTitle,
+    audience: { '@type': 'PeopleAudience', geographicArea: country ? { '@type': 'Country', name: country.en } : { '@type': 'Place', name: 'Gulf' } },
+    mainEntity: { '@type': 'MedicalProcedure', name: 'استشارة أونلاين بالفيديو', offers: { '@type': 'Offer', price: onlineConsult.priceGulfNum, priceCurrency: 'USD' } },
+    reviewedBy: { '@id': site + '/#physician' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base seo={seo} title={seo.metaTitle} description={seo.metaDescription} jsonLd={ld}>
+<main class="lp gulf" data-topic="gulf" data-geo={code || 'gulf'}>
+  <section class="hero wrap lp-hero" aria-labelledby="h1">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <span class="kicker rise" style="--d:0ms"><span class="dot pulse"></span>لمريضات {place} · استشارة أونلاين</span>
+      <h1 id="h1" class="rise" style="--d:90ms">استشيري {settings.doctorName}<br><span class="hl">وأنتِ في {place}</span></h1>
+      <p class="lede rise" style="--d:200ms">تأخر حمل، حقن مجهري لم ينجح، أورام أو أكياس؟ احجزي مكالمة فيديو مع الدكتور نفسه، يراجع تحاليلك ويقول لك الخطوة الصحيحة. ولو حالتك تحتاج علاجًا في مصر، تعرفين الخطة وعدد الأيام قبل أن تسافري.</p>
+      <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>مع د. أحمد نفسه</span><span><i class="dot"></i>من بيتك بالفيديو</span><span><i class="dot"></i>بـ{price} فقط</span></div>
+      <div class="ctas rise" style="--d:320ms">
+        <a class="btn btn-main" href={wa} target="_blank" rel="noopener" data-cta="hero">احجزي استشارتك على واتساب</a>
+        <a class="btn btn-soft" href="#check">أي حالة تشبهك؟</a>
+      </div>
+      <p class="gulf-trust rise" style="--d:380ms">الرد على واتساب يوميًا · مواعيد تناسب توقيت {place} · الدفع بتحويل بنكي أو محفظة</p>
+    </div>
+    <div class="stage rise" id="stage" style="--d:120ms">
+      <div class="blobring"></div>
+      <div class="blobframe"><img src={img(home.heroImage, 900)} alt={settings.doctorName} width="760" height="848" fetchpriority="high"></div>
+      <span class="float f-circle" data-depth="18"></span>
+      <span class="float f-dot" data-depth="30"></span>
+      <div class="chip"><span class="dot pulse"></span><div><b>{settings.doctorName}</b>{settings.role}</div></div>
+    </div>
+  </section>
+
+  <section id="check" class="wrap lp-check" aria-labelledby="ck-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>دقيقة واحدة</span>
+      <h2 id="ck-h">أي حالة تشبهك؟</h2>
+      <p class="lede">اختاري ما ينطبق عليكِ، وسنرسله للدكتور مع طلب الاستشارة.</p>
+    </div>
+    <div class="ck-grid">
+      {situations.map((s, i) => (
+        <button type="button" class="ck" data-reveal={i % 3} aria-pressed="false"><span class="ck-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>{s}</button>
+      ))}
+    </div>
+    <div class="ck-result" aria-live="polite" data-reveal>
+      <p class="ck-msg" data-empty="اختاري ما ينطبق عليكِ، وسنقول لك الخطوة القادمة." data-some="اخترتِ {n}. الاستشارة الأونلاين هي أسرع طريق تعرفين منه حالتك بدقة، من غير سفر ولا انتظار.">اختاري ما ينطبق عليكِ، وسنقول لك الخطوة القادمة.</p>
+      <a class="btn btn-main ck-cta" href={wa} target="_blank" rel="noopener" data-cta="checker" data-base={waText}>احجزي استشارتك الأونلاين ({price})</a>
+    </div>
+  </section>
+
+  <section class="lp-how" aria-labelledby="hw-h">
+    <div class="wrap how-grid">
+      <div>
+        <div class="head" data-reveal>
+          <span class="kicker"><span class="dot pulse"></span>الاستشارة الأونلاين</span>
+          <h2 id="hw-h">3 خطوات وتعرفين حالتك</h2>
+        </div>
+        <ol class="how">
+          {steps.map((s, i) => <li data-reveal={i}><b>{s.t}</b><span>{s.d}</span></li>)}
+        </ol>
+      </div>
+      <div class="gets" data-reveal="1">
+        <span class="price"><small>سعر الاستشارة</small>{price}</span>
+        <h3>ستخرجين من الاستشارة بـ:</h3>
+        <ul>{gets.map((g) => <li>{g}</li>)}</ul>
+        <a class="btn btn-main" href={wa} target="_blank" rel="noopener" data-cta="how">احجزي موعدك على واتساب</a>
+        <p class="note">الدفع بتحويل بنكي أو محفظة إلكترونية، والتفاصيل تصلك على واتساب.</p>
+      </div>
+    </div>
+  </section>
+
+  {realCases.length > 0 && <section class="wrap lp-cases" aria-labelledby="cs-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>حالات حقيقية</span>
+      <h2 id="cs-h">حالات من عيادة الدكتور</h2>
+      <p class="lede">الدكتور يشرح كل حالة بنفسه. اضغطي على أي فيديو وشاهديه هنا.</p>
+    </div>
+    <CaseGallery cases={realCases} />
+  </section>}
+
+  <section class="wrap lp-doc" aria-labelledby="dc-h">
+    <div class="doc-card" data-reveal>
+      <div class="doc-pic"><img src={img(home.aboutImage, 700)} alt={`${settings.doctorName} في العيادة`} loading="lazy" width="700" height="466"></div>
+      <div class="doc-txt">
+        <span class="kicker"><span class="dot pulse"></span>ستتكلمين مع مَن؟</span>
+        <h2 id="dc-h">{settings.doctorName}</h2>
+        <p class="role">{settings.role}</p>
+        <p>{home.aboutText}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-journey" aria-labelledby="jr-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="kicker"><span class="dot pulse"></span>لو حالتك تحتاج علاجًا</span>
+        <h2 id="jr-h">من {place} إلى عيادة القاهرة، بخطة واضحة</h2>
+        <p class="lede">السفر ليس الخطوة الأولى. الاستشارة أولًا، وبعدها تقررين وأنتِ فاهمة كل شيء.</p>
+      </div>
+      <ol class="journey">
+        {journey.map((j, i) => <li data-reveal={i}><span class="jn">{i + 1}</span><b>{j.t}</b><span>{j.d}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap lp-videos" aria-labelledby="vd-h">
+    <div class="head" data-reveal>
+      <span class="kicker"><span class="dot pulse"></span>من قناة الدكتور</span>
+      <h2 id="vd-h">اسمعي من د. أحمد بنفسه</h2>
+      <p class="lede">إجابات قصيرة على أكثر الأسئلة عن تأخر الحمل والحقن المجهري والمناظير.</p>
+    </div>
+    <VideoGrid videos={vids} />
+  </section>
+
+  <section class="wrap lp-faq" aria-labelledby="fq-h">
+    <div class="head" data-reveal><h2 id="fq-h">أسئلة قبل أن تحجزي</h2></div>
+    <div class="faq" data-reveal>
+      {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="wrap lp-final" data-reveal>
+    <div class="final">
+      <h2>ابدئي من بيتك في {place}</h2>
+      <p>مكالمة فيديو واحدة مع {settings.doctorName} تكفي لتعرفي حالتك والخطوة الصحيحة.</p>
+      <a class="btn btn-main" href={wa} target="_blank" rel="noopener" data-cta="final">احجزي استشارتك الأونلاين ({price})</a>
+    </div>
+  </section>
+</main>
+
+<a class="lp-sticky btn btn-main" href={wa} target="_blank" rel="noopener" data-cta="sticky">احجزي استشارة أونلاين · {price}</a>
+
+<script>
+  const wa = document.querySelector('.ck-cta') as HTMLAnchorElement | null;
+  const msg = document.querySelector('.ck-msg') as HTMLElement | null;
+  const picks = [...document.querySelectorAll('.ck')];
+  const update = () => {
+    const on = picks.filter((b) => b.getAttribute('aria-pressed') === 'true');
+    if (msg) msg.textContent = on.length ? (msg.dataset.some || '').replace('{n}', String(on.length)) : msg.dataset.empty || '';
+    document.querySelector('.lp-check')?.classList.toggle('has-picks', on.length > 0);
+    if (wa) {
+      const extra = on.length ? `. حالتي: ${on.map((b) => b.textContent!.trim()).join('، ')}` : '';
+      const u = new URL(wa.href); u.searchParams.set('text', (wa.dataset.base || '') + extra); wa.href = u.toString();
+    }
+  };
+  picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); update(); }));
+  const sticky = document.querySelector('.lp-sticky');
+  const hero = document.querySelector('.lp-hero');
+  if (sticky && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting)).observe(hero);
+  }
+</script>
+</Base>

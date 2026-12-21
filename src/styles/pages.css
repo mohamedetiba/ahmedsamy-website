@@ -259,3 +259,15 @@ button.case:focus-visible{outline:3px solid var(--orchid-2);outline-offset:3px}
 .svc-videos{margin-block:56px}
 .svc-videos h2{margin-bottom:8px}
 .svc-videos .lede{margin-bottom:22px}
+
+/* صفحة هبوط الخليج */
+.gulf-trust{margin-top:16px;font-size:.88rem;color:var(--muted,#6d5a6b)}
+.lp-cases,.lp-videos{margin-block:72px}
+.lp-journey{padding-block:72px;background:linear-gradient(180deg,transparent,rgba(222,130,196,.10) 30%,rgba(222,130,196,.10) 70%,transparent)}
+.journey{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.journey li{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px 20px;display:grid;gap:8px;align-content:start}
+.journey .jn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--orchid-2),#c860ad)}
+.journey b{font-size:1.08rem}
+.journey li>span:last-child{color:var(--muted,#6d5a6b);line-height:1.8;font-size:.95rem}
+@media (max-width:900px){.journey{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.journey{grid-template-columns:1fr}}

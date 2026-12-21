@@ -44,7 +44,7 @@ const ld = [
       <span class="kicker rise" style="--d:0ms"><span class="dot pulse"></span>{l.kicker} · استشارة أونلاين</span>
       <h1 id="h1" class="rise" style="--d:90ms">{l.h1}<br><span class="hl">{l.hl}</span></h1>
       <p class="lede rise" style="--d:200ms">{l.lede}</p>
-      <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>مع د. أحمد نفسه</span><span><i class="dot"></i>من بيتك بالفيديو</span><span><i class="dot"></i>بـ{onlineConsult.price} بس</span></div>
+      <div class="chips rise" style="--d:260ms"><span><i class="dot"></i>مع د. أحمد نفسه</span><span><i class="dot"></i>من بيتك بالفيديو</span><span><i class="dot"></i>بـ<span data-price>{onlineConsult.price}</span> بس</span></div>
       <div class="ctas rise" style="--d:320ms">
         <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="hero">احجزي استشارتك الأونلاين</a>
         <a class="btn btn-soft" href="#check">اعرفي حالتك الأول</a>
@@ -115,7 +115,7 @@ const ld = [
         </ol>
       </div>
       <div class="gets" data-reveal="1">
-        <span class="price"><small>سعر الاستشارة</small>{onlineConsult.price}</span>
+        <span class="price"><small>سعر الاستشارة</small><span data-price>{onlineConsult.price}</span></span>
         <h3>هتطلعي من الاستشارة بـ:</h3>
         <ul>{l.gets.map((g) => <li>{g}</li>)}</ul>
         <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="how">احجزي ميعادك على واتساب</a>
@@ -141,7 +141,7 @@ const ld = [
     <div class="head" data-reveal><h2 id="fq-h">أسئلة قبل ما تحجزي</h2></div>
     <div class="faq" data-reveal>
       {l.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      <details><summary>الاستشارة الأونلاين بكام؟</summary><p>{onlineConsult.price}، بالفيديو مع د. أحمد نفسه.</p></details>
+      <details><summary>الاستشارة الأونلاين بكام؟</summary><p><span data-price>{onlineConsult.price}</span>، بالفيديو مع د. أحمد نفسه.</p></details>
     </div>
   </section>
 
@@ -149,12 +149,12 @@ const ld = [
     <div class="final">
       <h2>ماتفضليش تخمّني لوحدك</h2>
       <p>احجزي استشارة أونلاين مع {settings.doctorName} واعرفي حالتك والخطوة الجاية بوضوح.</p>
-      <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="final">احجزي استشارتك الأونلاين ({onlineConsult.price})</a>
+      <a class="btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="final">احجزي استشارتك الأونلاين (<span data-price>{onlineConsult.price}</span>)</a>
     </div>
   </section>
 </main>
 
-<a class="lp-sticky btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="sticky">احجزي استشارة أونلاين · {onlineConsult.price}</a>
+<a class="lp-sticky btn btn-main" href={waMain} target="_blank" rel="noopener" data-cta="sticky">احجزي استشارة أونلاين · <span data-price>{onlineConsult.price}</span></a>
 
 
 <script>

@@ -3,6 +3,9 @@
 
 export const onlineConsult = {
   price: '500 جنيه',
+  // سعر الاستشارة لمرضى الخليج (السعودية، عمان، البحرين) — غيّره من هنا
+  priceGulf: '25 دولار',
+  priceGulfNum: '25',
   steps: [
     { t: 'ابعتيلنا على واتساب', d: 'اسمك وملخص بسيط عن حالتك، والفريق يحددلك ميعاد مناسب ليكي.' },
     { t: 'جهزي تحاليلك وأشعتك', d: 'صوّري أي تحاليل أو سونار أو تقارير عندك وابعتيها قبل الميعاد، علشان الدكتور يراجعها.' },
@@ -220,3 +223,10 @@ export const landings = [
     ],
   },
 ];
+
+// دول الخليج اللي عليها إعلانات. كل دولة ليها صفحة هبوط: /gulf/sa/ و /gulf/om/ و /gulf/bh/
+export const gulf = {
+  sa: { name: 'السعودية', en: 'Saudi Arabia', tz: ['Asia/Riyadh'] },
+  om: { name: 'عُمان', en: 'Oman', tz: ['Asia/Muscat'] },
+  bh: { name: 'البحرين', en: 'Bahrain', tz: ['Asia/Bahrain'] },
+};
