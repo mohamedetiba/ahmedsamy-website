@@ -3,7 +3,7 @@
 
 export const onlineConsult = {
   price: '500 جنيه',
-  // سعر الاستشارة لمرضى الخليج (السعودية، عمان، البحرين) — غيّره من هنا
+  // سعر الاستشارة لمرضى الخليج (السعودية، عمان، البحرين، ليبيا، العراق) — غيّره من هنا
   priceGulf: '25 دولار',
   priceGulfNum: '25',
   steps: [
@@ -229,4 +229,6 @@ export const gulf = {
   sa: { name: 'السعودية', en: 'Saudi Arabia', tz: ['Asia/Riyadh'] },
   om: { name: 'عُمان', en: 'Oman', tz: ['Asia/Muscat'] },
   bh: { name: 'البحرين', en: 'Bahrain', tz: ['Asia/Bahrain'] },
+  ly: { name: 'ليبيا', en: 'Libya', tz: ['Africa/Tripoli'] },
+  iq: { name: 'العراق', en: 'Iraq', tz: ['Asia/Baghdad'] },
 };
